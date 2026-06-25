@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FocusTab</title>
+  <link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+  <!-- Dark overlay to ensure text contrast -->
+  <div class="background-overlay"></div>
+
+  <main class="dashboard-container">
+    <!-- Top section: Quote Card -->
+    <section class="quote-section">
+      <div id="quote-card" class="frosted-card quote-card">
+        <p id="quote-text" class="quote-text">Do something today that your future self will thank you for.</p>
+        <span id="quote-author" class="quote-author"></span>
+      </div>
+    </section>
+
+    <!-- Center section: Greeting and Focus -->
+    <section class="greeting-section">
+      <h1 id="greeting-text" class="greeting-text">Good morning, Friend 👋</h1>
+      <h2 id="focus-prompt" class="focus-prompt">What is your main focus today?</h2>
+
+      <!-- Focus Mode Toggle -->
+      <div class="focus-mode-container">
+        <button id="focus-mode-btn" class="focus-mode-btn" aria-label="Toggle Focus Mode">
+          <span class="focus-mode-icon">🎯</span>
+          <span id="focus-mode-label">Focus Mode</span>
+        </button>
+        <span id="focus-mode-status" class="focus-mode-status">OFF</span>
+      </div>
+    </section>
+
+    <!-- Right side: Task Panel -->
+    <section class="task-section">
+      <div id="task-card" class="frosted-card task-card">
+        <!-- Appreciation toast -->
+        <div id="celebration-toast" class="celebration-toast"></div>
+        
+        <div class="task-header">
+          <h3>Tasks</h3>
+        </div>
+        
+        <div class="task-input-container">
+          <input type="text" id="task-input" placeholder="Add a task… press Enter" autocomplete="off">
+          <button id="add-task-btn" aria-label="Add task">+</button>
+        </div>
+        
+        <ul id="task-list" class="task-list"></ul>
+      </div>
+    </section>
+
+    <!-- Settings toggle button -->
+    <button id="settings-toggle-btn" class="settings-toggle-btn" aria-label="Open Settings">⚙️</button>
+
+    <!-- Slide-in Settings Panel -->
+    <aside id="settings-panel" class="frosted-card settings-panel">
+      <div class="settings-header">
+        <h2>Settings</h2>
+        <button id="settings-close-btn" class="settings-close-btn" aria-label="Close Settings">&times;</button>
+      </div>
+
+      <div class="settings-content">
+        <!-- Section A: Your Name -->
+        <div class="settings-section-block">
+          <label for="settings-name-input" class="settings-label">Your Name</label>
+          <div class="settings-input-group">
+            <input type="text" id="settings-name-input" placeholder="e.g. Friend">
+            <button id="settings-name-save-btn" class="settings-btn">Save</button>
+          </div>
+          <span id="settings-name-feedback" class="settings-feedback"></span>
+        </div>
+
+        <hr class="settings-divider">
+
+        <!-- Section B: Wallpaper -->
+        <div class="settings-section-block">
+          <label class="settings-label">Wallpaper</label>
+          <div id="settings-upload-zone" class="settings-upload-zone">
+            <span>Click to upload a nature photo</span>
+            <input type="file" id="settings-wallpaper-input" accept=".jpg,.jpeg,.png,.webp">
+          </div>
+          <div id="settings-wallpaper-preview-container" class="settings-wallpaper-preview-container" style="display: none;">
+            <img id="settings-wallpaper-preview" src="" alt="Preview">
+            <button id="settings-wallpaper-apply" class="settings-btn" style="margin-top: 8px; width: 100%;">Use this wallpaper</button>
+          </div>
+          <a href="#" id="settings-wallpaper-reset" class="settings-link">Reset to default wallpaper</a>
+        </div>
+
+        <hr class="settings-divider">
+
+        <!-- Section C: Focus Mode -->
+        <div class="settings-section-block">
+          <label class="settings-label">Focus Mode</label>
+          <div class="settings-focus-mode-row">
+            <span class="settings-help-text" style="margin: 0;">Block distractions instantly</span>
+            <button id="settings-focus-mode-btn" class="settings-focus-toggle" aria-label="Toggle Focus Mode">
+              <span id="settings-focus-mode-label">OFF</span>
+            </button>
+          </div>
+          <p class="settings-help-text" style="margin-top: 4px;">Blocks Instagram, YouTube, Facebook & WhatsApp. You can add more sites below.</p>
+        </div>
+
+        <hr class="settings-divider">
+
+        <!-- Section D: Custom Focus Message -->
+        <div class="settings-section-block">
+          <label for="settings-focus-message" class="settings-label">Focus Message</label>
+          <div class="settings-input-group">
+            <input type="text" id="settings-focus-message" placeholder="e.g. Ship the product!">
+            <button id="settings-focus-message-save" class="settings-btn">Save</button>
+          </div>
+          <span id="settings-focus-message-feedback" class="settings-feedback"></span>
+          <p class="settings-help-text">Shown on blocked pages instead of the default message.</p>
+        </div>
+
+        <hr class="settings-divider">
+
+        <!-- Section E: Block List -->
+        <div class="settings-section-block">
+          <label for="settings-block-input" class="settings-label">Additional Blocked Sites</label>
+          <div class="settings-input-group">
+            <input type="text" id="settings-block-input" placeholder="e.g. twitter.com">
+            <button id="settings-block-add-btn" class="settings-btn">Add</button>
+          </div>
+          <p class="settings-help-text">Extra sites to block while Focus Mode is on.</p>
+          <div id="settings-block-list" class="settings-block-list"></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="newtab.js"></script>
+</body>
+</html>

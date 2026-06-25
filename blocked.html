@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Focus Reminder</title>
+  <link rel="stylesheet" href="blocked.css">
+</head>
+<body>
+  <!-- Dark overlay for legibility -->
+  <div class="background-overlay"></div>
+
+  <main class="blocked-container">
+    <!-- Top section: Quote Card -->
+    <section class="quote-section">
+      <div id="quote-card" class="frosted-card quote-card">
+        <p id="quote-text" class="quote-text"></p>
+        <span id="quote-author" class="quote-author"></span>
+      </div>
+    </section>
+
+    <!-- Center warning and options -->
+    <section class="reminder-section">
+      <h1 id="encouragement-text" class="encouragement-text">Stay focused. You've got this. 💪</h1>
+      <p class="reminder-subtext">You blocked this site to keep your focus on your priorities.</p>
+      
+      <!-- Read-only Task list -->
+      <div class="frosted-card tasks-preview-card">
+        <h3>Your Current Tasks</h3>
+        <ul id="read-only-task-list" class="task-list"></ul>
+      </div>
+
+      <div class="action-buttons">
+        <button id="bypass-btn" class="action-btn bypass-btn">I need to visit this site (5 min bypass)</button>
+        <button id="dashboard-btn" class="action-btn dashboard-btn">Back to Dashboard</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="blocked.js"></script>
+</body>
+</html>
